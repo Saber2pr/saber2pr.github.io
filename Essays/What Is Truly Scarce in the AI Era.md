@@ -1,6 +1,6 @@
 ---
 nav: essays
-navTitle: My Essays
+navTitle: Essays
 ---
 
 ### What Is Truly Scarce in the AI Era

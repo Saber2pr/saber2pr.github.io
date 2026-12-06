@@ -1,6 +1,6 @@
 ---
 nav: essays
-navTitle: My Essays
+navTitle: Essays
 ---
 
 ### A Programmer's Competitiveness in the AI Era

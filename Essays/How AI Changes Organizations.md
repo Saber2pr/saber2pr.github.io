@@ -1,6 +1,6 @@
 ---
 nav: essays
-navTitle: My Essays
+navTitle: Essays
 ---
 
 Today we had a meeting about how to use AI to accelerate the product development process. The most time-consuming part of the process is the people in it. A process that passes through two people will certainly be faster than one that passes through four.
