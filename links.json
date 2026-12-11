@@ -27,12 +27,8 @@
   ],
   "Subscribe": [
     {
-      "name": "RSS Feed (feed.xml)",
-      "href": "https://saber2pr.top/zh/feed.xml"
-    },
-    {
-      "name": "RSS Feed (rss.xml)",
-      "href": "https://saber2pr.top/zh/rss.xml"
+      "name": "RSS Feed",
+      "href": "https://saber2pr.top/rss.xml"
     }
   ]
 }
