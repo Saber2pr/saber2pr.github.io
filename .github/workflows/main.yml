@@ -25,4 +25,5 @@ jobs:
           buttomlinksUri: https://saber2pr.top/links.json?ts=1302
           giscusConfig: |
             {"repo":"Saber2pr/saber2pr.github.io","repoId":"MDEwOlJlcG9zaXRvcnkxNzg4NDA4MjE=","category":"Announcements","categoryId":"DIC_kwDOCqjk9c4DNWZh","mapping":"pathname","strict":"0","reactionsEnabled":"1","emitMetadata":"0","inputPosition":"bottom","theme":"preferred_color_scheme","lang":"en","loading":"lazy"}
+          showRecentList: true
 
