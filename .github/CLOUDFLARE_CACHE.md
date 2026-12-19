@@ -24,15 +24,15 @@
 
 脚本是本次在仓库新增的 Node.js 标准库脚本，无第三方运行时依赖，不额外引入第三方 Action：
 
-- `/Users/muhai/github/saber2pr.github.io/.github/scripts/cloudflare-after-pages.mjs`
-- `/Users/muhai/github/saber2pr.github.io/.github/scripts/cloudflare-after-pages.test.mjs`
-- `/Users/muhai/github/saber2pr.github.io/.github/scripts/wait-for-pages.mjs`
-- `/Users/muhai/github/saber2pr.github.io/.github/scripts/wait-for-pages.test.mjs`
+- `.github/scripts/cloudflare-after-pages.mjs`
+- `.github/scripts/cloudflare-after-pages.test.mjs`
+- `.github/scripts/wait-for-pages.mjs`
+- `.github/scripts/wait-for-pages.test.mjs`
 
-本地验证（Node.js 20+）：
+在仓库根目录执行验证（Node.js 20+）：
 
 ```sh
-node --test /Users/muhai/github/saber2pr.github.io/.github/scripts/*.test.mjs
+node --test .github/scripts/*.test.mjs
 ```
 
 22 项测试使用模拟 HTTP，不会实际清理缓存。PR 检查只运行测试，不传入 Cloudflare Secrets。带 Secrets 的后置任务只 checkout 默认分支脚本，不执行 gh-pages 或构建产物中的代码。
