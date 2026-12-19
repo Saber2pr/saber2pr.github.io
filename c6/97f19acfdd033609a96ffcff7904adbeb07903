@@ -1,0 +1,34 @@
+.github/workflows/main.yml
+  s_1cae13d6ddc4e7::t_3a492f14b5d6d3 31-32
+  s_1cae13d6ddc4e7::t_6b012519e3166c 9-13
+.github/CLOUDFLARE_CACHE.md
+  s_1cae13d6ddc4e7::t_6b012519e3166c 13
+  s_1cae13d6ddc4e7::t_25a882e1bbbdbc 1-12,14-38
+.github/workflows/cloudflare-cache.yml
+  s_1cae13d6ddc4e7::t_33bd1391f6288c 20-21
+  s_1cae13d6ddc4e7::t_1b0735d4998b7a 17-19
+  s_1cae13d6ddc4e7::t_a18fa9e672a12b 22-24
+  s_1cae13d6ddc4e7::t_a222fe2e8063ef 1-16,25-46
+.github/scripts/cloudflare-after-pages.mjs
+  s_1cae13d6ddc4e7::t_5cc9a34b13f184 1-171
+.github/scripts/cloudflare-after-pages.test.mjs
+  s_1cae13d6ddc4e7::t_296ac08e0493be 1-155
+.github/workflows/test-pages-cache.yml
+  s_1cae13d6ddc4e7::t_dab3940112c1a6 1-20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c697f19acfdd033609a96ffcff7904adbeb07903",
+  "prompts": {},
+  "sessions": {
+    "s_1cae13d6ddc4e7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2356e-9ca5-7732-9d4e-c339be8d2c8a",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "muhai <muhai.li@tuya.com>"
+    }
+  }
+}
