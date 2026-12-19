@@ -6,6 +6,10 @@ on:
     branches:
       - master
 
+permissions:
+  contents: write
+  actions: read
+
 # Avoid an older build force-pushing gh-pages after a newer source build.
 concurrency:
   group: wiki-builder-deploy
@@ -14,13 +18,17 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4.1.1
         with:
           fetch-depth: 0 # 拉取完整历史
-      - uses: Saber2pr/wiki-builder@v0.0.126
+      - uses: Saber2pr/wiki-builder@v0.0.127
         with:
           cname: saber2pr.top
+          cloudflarePurge: true
+          cloudflareZoneId: ${{ secrets.CF_ZONE_ID }}
+          cloudflareApiToken: ${{ secrets.CF_API_TOKEN }}
           gaId: G-6CLMYWGQBH
           gaAdId: ca-pub-3641373095149503
           gaAdsTxt: google.com, pub-3641373095149503, DIRECT, f08c47fec0942fa0
@@ -28,8 +36,6 @@ jobs:
           iconUrl: //saber2pr.top/MyWeb/resource/image/saber2pr-top.ico
           i18nConfig: '[{"name":"English","key":"/"},{"name":"中文","key":"/zh"}]'
           buttomlinksUri: https://saber2pr.top/links.json?ts=1302
-          headHtml: |
-            <meta name="wiki-deployment" content="${{ github.repository }}:${{ github.sha }}:${{ github.run_id }}:${{ github.run_attempt }}">
           giscusConfig: |
             {"repo":"Saber2pr/saber2pr.github.io","repoId":"MDEwOlJlcG9zaXRvcnkxNzg4NDA4MjE=","category":"Announcements","categoryId":"DIC_kwDOCqjk9c4DNWZh","mapping":"pathname","strict":"0","reactionsEnabled":"1","emitMetadata":"0","inputPosition":"bottom","theme":"preferred_color_scheme","lang":"en","loading":"lazy"}
           showRecentList: true
