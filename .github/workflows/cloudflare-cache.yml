@@ -2,9 +2,9 @@ name: Purge Cloudflare after Pages
 
 on:
   workflow_run:
-    workflows: ['pages build and deployment']
+    workflows: ['Wiki Builder']
     types: [completed]
-    branches: [gh-pages]
+    branches: [master]
   workflow_dispatch:
     inputs:
       pages_run_id:
@@ -17,7 +17,7 @@ permissions:
   actions: read
 
 concurrency:
-  # Out-of-order completion of an old Pages run must not cancel a newer purge.
+  # Old build completion must not cancel a newer deployment's cache task.
   group: cloudflare-after-pages-${{ github.event.workflow_run.head_sha || github.run_id }}
   cancel-in-progress: true
 
@@ -26,10 +26,10 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.head_branch == 'gh-pages' &&
+       github.event.workflow_run.head_branch == 'master' &&
        github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       # Never execute code from gh-pages or a workflow_run artifact with secrets.
       - uses: actions/checkout@v4

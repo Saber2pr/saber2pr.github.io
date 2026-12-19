@@ -58,6 +58,12 @@ export async function purgeAfterPages({
   interval = 5000,
   buffer = 15000,
 } = {}) {
+  if (env.GITHUB_EVENT_NAME === 'workflow_run' && event.workflow_run?.name === 'Wiki Builder') {
+    const { waitForPages } = await import('./wait-for-pages.mjs');
+    const id = await waitForPages({ env, event, http, sleep, log });
+    if (!id) return { skipped: true };
+    return purgeAfterPages({ env: { ...env, GITHUB_EVENT_NAME: 'workflow_dispatch', PAGES_RUN_ID: String(id) }, event: {}, http, origin, sleep, log, attempts, interval, buffer });
+  }
   const repository = env.GITHUB_REPOSITORY;
   if (!/^[\w.-]+\/[\w.-]+$/.test(repository || '')) throw Error('Invalid repository');
   const site = new URL(env.SITE_URL);
