@@ -1,0 +1,20 @@
+name: Test Pages cache automation
+
+on:
+  pull_request:
+    paths: ['.github/**']
+  push:
+    branches: [master]
+    paths: ['.github/**']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --test .github/scripts/cloudflare-after-pages.test.mjs

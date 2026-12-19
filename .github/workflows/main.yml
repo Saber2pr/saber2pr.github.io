@@ -6,6 +6,11 @@ on:
     branches:
       - master
 
+# Avoid an older build force-pushing gh-pages after a newer source build.
+concurrency:
+  group: wiki-builder-deploy
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,6 +28,8 @@ jobs:
           iconUrl: //saber2pr.top/MyWeb/resource/image/saber2pr-top.ico
           i18nConfig: '[{"name":"English","key":"/"},{"name":"中文","key":"/zh"}]'
           buttomlinksUri: https://saber2pr.top/links.json?ts=1302
+          headHtml: |
+            <meta name="wiki-deployment" content="${{ github.repository }}:${{ github.sha }}:${{ github.run_id }}:${{ github.run_attempt }}">
           giscusConfig: |
             {"repo":"Saber2pr/saber2pr.github.io","repoId":"MDEwOlJlcG9zaXRvcnkxNzg4NDA4MjE=","category":"Announcements","categoryId":"DIC_kwDOCqjk9c4DNWZh","mapping":"pathname","strict":"0","reactionsEnabled":"1","emitMetadata":"0","inputPosition":"bottom","theme":"preferred_color_scheme","lang":"en","loading":"lazy"}
           showRecentList: true
