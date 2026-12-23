@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4.1.1
         with:
           fetch-depth: 0 # 拉取完整历史
-      - uses: Saber2pr/wiki-builder@v0.0.129
+      - uses: Saber2pr/wiki-builder@v0.0.130
         with:
           cname: saber2pr.top
           cloudflarePurge: true
